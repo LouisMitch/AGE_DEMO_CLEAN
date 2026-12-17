@@ -1,9 +1,7 @@
 using System;
 using Ballistics.Core;
-#if UNITY_5_3_OR_NEWER
 using UnityEngine;
 using UnityEngine.Serialization;
-#endif
 
 namespace Ballistic.MSS
 {
@@ -20,55 +18,39 @@ namespace Ballistic.MSS
     [Serializable]
     public struct SurfaceMaterial
     {
-#if UNITY_5_3_OR_NEWER
         [Tooltip("Mass per unit of starting volume.")]
-#endif
         public double Density;
 
         // stored as 1 / stiffness, lower vals resist change more
-#if UNITY_5_3_OR_NEWER
         [Header("Stiffness")]
         [FormerlySerializedAs("StretchCompliance")]
         [FormerlySerializedAs("StretchInvStiffness")]
         [Tooltip("Lower values make edges harder to stretch.")]
-#endif
         public double StretchStiffness;
-#if UNITY_5_3_OR_NEWER
         [FormerlySerializedAs("BendCompliance")]
         [FormerlySerializedAs("BendInvStiffness")]
         [Tooltip("Lower values make the surface harder to bend.")]
-#endif
         public double BendStiffness;
-#if UNITY_5_3_OR_NEWER
         [FormerlySerializedAs("VolumeCompliance")]
         [FormerlySerializedAs("VolInvStiffness")]
         [Tooltip("Lower values increase resistance to volume changes.")]
-#endif
         public double VolStiffness;
 
         // strain before rest len starts to change
-#if UNITY_5_3_OR_NEWER
         [Header("Plasticity")]
         [FormerlySerializedAs("PlasticYield")]
         [Tooltip("Strain before permanent deformation starts. 0.05 means 5%.")]
-#endif
         public double YieldStrain;
 
         // rest len change rate after yield, 0 turns it off
-#if UNITY_5_3_OR_NEWER
         [FormerlySerializedAs("PlasticRate")]
         [Tooltip("Rate of permanent rest length change per simulated second. Zero disables it.")]
-#endif
         public double RestLenChangeRate;
 
-#if UNITY_5_3_OR_NEWER
         [Header("Contact")]
-#endif
         public double Friction;
 
-#if UNITY_5_3_OR_NEWER
         [HideInInspector]
-#endif
         public double Restitution;
 
         public static SurfaceMaterial Default
