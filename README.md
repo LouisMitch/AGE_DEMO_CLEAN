@@ -9,5 +9,5 @@ may still be some obscure edge cases.
 
 ## Accessing the Demo
 
-To access the demo, navigate to `Assets/Scenes` and open
+To access the demo, go to `Assets/Scenes` and open
 `SampleScene`. Unity may not open this scene by default.
